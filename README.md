@@ -65,7 +65,7 @@ Dairy farming is a vital pillar of Rwanda’s agricultural economy, yet Milk Col
 * National Institute of Statistics of Rwanda [NISR]. (2024). *Seasonal agricultural survey and livestock production report*. NISR.https://statistics.gov.rw/statistical-publications/agriculture-environment/seasonal-agricultural-survey-2024-annual-report-2024
 * Patel, A. (2022). *Milk quality prediction dataset* [Data set]. Kaggle. https://www.kaggle.com/datasets/cpluzshrijayan/milkquality
   
-# PHASE I:Business Process Modeling
+# PHASE I - Business Process Modeling
 
 ## The business process: Quality Assurance Process
 The purpose of the process is to check for the quality of the milk and act in accordance to the result to assure the quality of the milk in the future since any invalid metric spotted is automatically rejected.
