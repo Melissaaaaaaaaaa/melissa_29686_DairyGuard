@@ -80,13 +80,13 @@ The purpose of the process is to check for the quality of the milk and act in ac
 
 •	System: Check if the metrics are valid ,if yes automate the farmer’s payout and update the audit trail of manual adjustments and later on test results ,on the other hand the system automatically rejects the spoiled or adulterous milk and logs the incident. The system then lets the technician to document the results.
 
-## The business process model:' https://lucid.app/lucidchart/9fd597e7-a38b-467c-9120-c71b982d9def/edit?viewport_loc=-1244%2C-317%2C4901%2C2580%2C0_0&invitationId=inv_ce58b720-fbb9-445c-9d32-570ea1beb283'
+The business process model: https://lucid.app/lucidchart/9fd597e7-a38b-467c-9120-c71b982d9def/edit?viewport_loc=-1244%2C-317%2C4901%2C2580%2C0_0&invitationId=inv_ce58b720-fbb9-445c-9d32-570ea1beb283
 
-## Tool used:LucidChart
+Tool used:LucidChart
 
 The creating , updating and retrieving activities are shown on the diagram. However no delete activity was involved in the process.
 
-## The business process explanation: 'https://github.com/Melissaaaaaaaaaa/melissa_29686_DairyGuard/blob/main/docs/business_process/business_process_explanation.pdf'
+The business process explanation: https://github.com/Melissaaaaaaaaaa/melissa_29686_DairyGuard/blob/main/docs/business_process/business_process_explanation.pdf
 
 
 
