@@ -1,0 +1,75 @@
+// Name: NAHIMANA Melissa | Student ID: 29686 | Group: I | Project: DairyGuard
+// Phase IV updated ERD — PK / FK / UQ / CK, cardinality, optionality, delete rules.
+
+Table cooperatives {
+  coop_id       int           [pk, increment, note: 'PK surrogate (identity BY DEFAULT)']
+  coop_code     varchar(10)   [not null, unique, note: 'UQ natural code']
+  coop_name     varchar(100)  [not null, unique]
+  district      varchar(60)   [not null]
+  sector        varchar(60)   [not null]
+  manager_role  varchar(40)   [not null, default: 'MCC Manager']
+  created_at    date          [not null, default: `SYSDATE`]
+}
+
+Table grades {
+  grade_id     int          [pk, increment]
+  grade_code   varchar(10)  [not null, unique]
+  description  varchar(80)  [not null]
+}
+
+Table farmers {
+  farmer_id    int          [pk, increment]
+  farmer_code  varchar(10)  [not null, unique]
+  coop_id      int          [not null, ref: > cooperatives.coop_id]
+  active       char(1)      [not null, default: 'Y', note: 'CK: Y or N']
+  created_at   date         [not null, default: `SYSDATE`]
+}
+
+Table cooling_tanks {
+  tank_id        int           [pk, increment]
+  tank_code      varchar(10)   [not null, unique]
+  coop_id        int           [not null, ref: > cooperatives.coop_id]
+  max_capacity_l int           [not null, note: 'CK: > 0']
+  target_temp_c  numeric(5,2)  [not null, note: 'CK: 0..10']
+}
+
+Table deliveries {
+  delivery_id      int          [pk, note: 'Natural PK = quality_row_id']
+  delivery_date    date         [not null]
+  delivery_session varchar(2)   [not null, note: 'CK: AM or PM']
+  farmer_id        int          [not null, ref: > farmers.farmer_id]
+  tank_id          int          [not null, ref: > cooling_tanks.tank_id]
+  volume_litres    numeric(6,1) [not null, note: 'CK: >0 and <=100']
+}
+
+Table quality_tests {
+  test_id        int           [pk]
+  delivery_id    int           [not null, unique, ref: > deliveries.delivery_id]
+  ph             numeric(3,1)  [not null, note: 'CK: 0..14']
+  temperature_c  numeric(4,1)  [not null, note: 'CK: 0..100']
+  taste_code     int           [not null, note: 'CK: 0 or 1']
+  odor_code      int           [not null, note: 'CK: 0 or 1']
+  fat_code       int           [not null, note: 'CK: 0 or 1']
+  turbidity_code int           [not null, note: 'CK: 0 or 1']
+  colour_value   int           [not null, note: 'CK: 0..255']
+  grade_id       int           [not null, ref: > grades.grade_id]
+}
+
+Table farmer_payouts {
+  payout_id       int           [pk, increment]
+  farmer_id       int           [not null, ref: > farmers.farmer_id]
+  billing_month   varchar(7)    [not null, note: 'CK: YYYY-MM']
+  accepted_litres numeric(10,1) [not null, default: 0]
+  grade_a_bonus   numeric(10,2) [not null, default: 0]
+  net_amount      numeric(12,2) [not null, note: 'CK: >= 0']
+  status          varchar(10)   [not null, default: 'PENDING', note: 'CK: PENDING|PAID|CANCELLED']
+}
+
+Table audit_log {
+  audit_id     int          [pk, increment]
+  delivery_id  int          [ref: > deliveries.delivery_id, note: 'nullable - ON DELETE SET NULL']
+  event_type   varchar(30)  [not null]
+  reason       varchar(200) [not null]
+  event_time   timestamp    [not null, default: `SYSTIMESTAMP`]
+  actor_role   varchar(40)  [not null]
+}
