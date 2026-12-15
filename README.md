@@ -82,7 +82,7 @@ The purpose of the process is to check for the quality of the milk and act in ac
 
 The bpmn diagram: https://github.com/Melissaaaaaaaaaa/melissa_29686_DairyGuard/blob/main/docs/bpmn_process_diagram.svg
 
-The business process model: https://lucid.app/lucidchart/9fd597e7-a38b-467c-9120-c71b982d9def/edit?viewport_loc=-1244%2C-317%2C4901%2C2580%2C0_0&invitationId=inv_ce58b720-fbb9-445c-9d32-570ea1beb283
+The business process model: https://lucid.app/lucidchart/9fd597e7-a38b-467c-9120-c71b982d9def/edit?invitationId=inv_ce58b720-fbb9-445c-9d32-570ea1beb283
 
 Tool used:LucidChart
 
