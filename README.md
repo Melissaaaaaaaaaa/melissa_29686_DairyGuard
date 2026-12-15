@@ -80,6 +80,8 @@ The purpose of the process is to check for the quality of the milk and act in ac
 
 •	System: Check if the metrics are valid ,if yes automate the farmer’s payout and update the audit trail of manual adjustments and later on test results ,on the other hand the system automatically rejects the spoiled or adulterous milk and logs the incident. The system then lets the technician to document the results.
 
+The bpmn diagram: 'C:\Users\Melissa\bpmn_process_diagram.svg'
+
 The business process model: https://lucid.app/lucidchart/9fd597e7-a38b-467c-9120-c71b982d9def/edit?viewport_loc=-1244%2C-317%2C4901%2C2580%2C0_0&invitationId=inv_ce58b720-fbb9-445c-9d32-570ea1beb283
 
 Tool used:LucidChart
