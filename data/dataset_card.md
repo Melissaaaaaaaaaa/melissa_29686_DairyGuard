@@ -14,7 +14,7 @@
 - **Name:** `operational_deliveries_raw.csv`
 - **Purpose:** provides delivery context (date, session, farmer code, cooperative code, tank code, volume) for each Kaggle quality record via `quality_row_id`.
 - **Nature:** anonymised synthetic records modelled on NISR Rwanda dairy collection patterns; no real names, phone numbers, or ID numbers.
-- **Size:** target 1,059 records (1:1 with Kaggle rows).
+- **Size:** 1,059 records (1:1 with Kaggle rows).
 
 ## 3. Data quality report (counts only — cleaning happens in Phase IV)
 | Check | Result |
