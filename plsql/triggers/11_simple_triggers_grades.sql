@@ -1,0 +1,33 @@
+-- Name: NAHIMANA Melissa | Student ID: 29686 | Group: I | Project: DairyGuard
+-- Simple trigger on GRADES - blocks DML on weekday/holiday.
+-- Logs both DENIED and ALLOWED attempts.
+
+CREATE OR REPLACE TRIGGER trg_grades_block_dml
+BEFORE INSERT OR UPDATE OR DELETE ON grades
+FOR EACH ROW
+DECLARE
+    lv_eff_date  DATE;
+    lv_op        VARCHAR2(20);
+    lv_blocked   VARCHAR2(10);
+    lv_reason    VARCHAR2(200);
+BEGIN
+    lv_eff_date := NVL(pkg_phase6_ctx.simulated_date(), SYSDATE);
+    IF INSERTING THEN lv_op := 'INSERT';
+    ELSIF UPDATING THEN lv_op := 'UPDATE';
+    ELSIF DELETING THEN lv_op := 'DELETE';
+    END IF;
+
+    lv_blocked := fn_is_blocked_day(lv_eff_date);
+    IF lv_blocked = 'BLOCKED' THEN
+        lv_reason := 'DairyGuard: ' || lv_op || ' on GRADES blocked on '
+                    || TO_CHAR(lv_eff_date,'YYYY-MM-DD (DY)')
+                    || ' - weekday or public holiday restriction.';
+        pkg_audit_helper.log_event('GRADES', lv_op, 'DENIED', lv_reason);
+        RAISE_APPLICATION_ERROR(-20505, lv_reason);
+    ELSE
+        pkg_audit_helper.log_event('GRADES', lv_op, 'ALLOWED',
+            'Operation ' || lv_op || ' on GRADES allowed on '
+            || TO_CHAR(lv_eff_date,'YYYY-MM-DD (DY)'));
+    END IF;
+END trg_grades_block_dml;
+/
