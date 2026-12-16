@@ -351,7 +351,7 @@ Data pipeline diagram: [docs/pipeline/data_pipeline.png](docs/pipeline/data_pipe
 
 - DBMS_SCHEDULER yearly job — auto-insert next-year holidays into HOLIDAYS
 - dairy_manager role — split duties (holidays + audit read only)
-- Index on volume_litres — if query logs show frequent filtering on that column (TKPROF: 2 vs 6 block reads — see [docs/phase6_report.pdf](docs/phase6_report.pdf))
+- Index on volume_litres — if query logs show frequent filtering on that column (TKPROF: 2 vs 6 block reads — see [docs/phase6_report.pdf](docs/phaseVI_report.pdf))
 - Per-day audit summary view — for the manager dashboard
 - Power BI drill-through — individual farmer delivery history
 - Proactive alerting — a trigger on AUDIT_LOG raises an alert when DENIED DML exceeds a threshold per hour
