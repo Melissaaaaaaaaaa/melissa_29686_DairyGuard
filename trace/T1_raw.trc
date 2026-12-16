@@ -1,0 +1,51 @@
+Trace file C:\ORACLEAPP\diag\rdbms\orcl\orcl\trace\orcl_ora_25164.trc
+Oracle Database 21c Enterprise Edition Release 21.0.0.0.0 - Production
+Version 21.3.0.0.0
+Build label:    RDBMS_21.3.0.0.0_WINDOWS.X64_210927
+Windows NT Version V10.0  OS Build 19045
+ORACLE_HOME = C:\OracleApp\db_home
+Node name           : MYPC
+CPU                 : 4 - type 86642 physical cores
+Process Affinity    : 0x0000000000000000
+Memory (Avail/Total): Ph:2012M/8067M, Ph+PgF:7905M/22044M 
+Instance name: orcl
+Redo thread mounted by this instance: 1
+Oracle process number: 0
+Windows thread id: 25164, image: 
+
+
+*** 2026-12-16T14:32:08.471872+02:00 (CDB$ROOT(1))
+2026-12-16 14:32:08.468 : fsd_notify_cb: FsDirect not implemented
+
+*** 2026-12-16T14:38:30.880185+02:00 (I_29686_MELISSA_DAIRYGUARD_DB(5))
+*** SESSION ID:(394.39482) 2026-12-16T14:38:30.880185+02:00
+*** SERVICE NAME:(i_29686_melissa_dairyguard_db) 2026-12-16T14:38:30.880185+02:00
+*** MODULE NAME:(SQL*Plus) 2026-12-16T14:38:30.880185+02:00
+*** ACTION NAME:() 2026-12-16T14:38:30.880185+02:00
+*** CLIENT DRIVER:(SQL*PLUS) 2026-12-16T14:38:30.880185+02:00
+*** CONTAINER ID:(5) 2026-12-16T14:38:30.880185+02:00
+*** CLIENT IP:(127.0.0.1) 2026-12-16T14:38:30.880185+02:00
+ 
+CLOSE #1800137914784:c=0,e=2993,dep=0,type=1,tim=748826073081
+=====================
+PARSING IN CURSOR #1800137975296 len=51 dep=0 uid=108 oct=3 lid=108 tim=748826102531 hv=3134847216 ad='7ffa9d3fb630' sqlid='95tk0w2xdmy7h'
+SELECT COUNT(*) FROM deliveries WHERE farmer_id = 3
+END OF STMT
+PARSE #1800137975296:c=2,e=14331,p=0,cr=0,cu=0,mis=1,r=0,dep=0,og=1,plh=927272975,tim=748826102530
+EXEC #1800137975296:c=0,e=1489,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=1,plh=927272975,tim=748826104320
+FETCH #1800137975296:c=0,e=50,p=0,cr=2,cu=0,mis=0,r=1,dep=0,og=1,plh=927272975,tim=748826104529
+STAT #1800137975296 id=1 cnt=1 pid=0 pos=1 obj=0 op='SORT AGGREGATE (cr=2 pr=0 pw=0 str=1 time=57 us)'
+STAT #1800137975296 id=2 cnt=22 pid=1 pos=1 obj=75843 op='INDEX RANGE SCAN IDX_DELIVERIES_FARMER_ID (cr=2 pr=0 pw=0 str=1 time=52 us cost=1 size=66 card=22)'
+FETCH #1800137975296:c=0,e=2,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=0,plh=927272975,tim=748826107734
+
+*** 2026-12-16T14:38:32.109962+02:00 (I_29686_MELISSA_DAIRYGUARD_DB(5))
+CLOSE #1800137975296:c=0,e=13,dep=0,type=0,tim=748827301291
+=====================
+PARSING IN CURSOR #1800137975296 len=35 dep=0 uid=108 oct=42 lid=108 tim=748827301820 hv=4067503723 ad='0' sqlid='0pgs023t72bmb'
+ALTER SESSION SET SQL_TRACE = FALSE
+END OF STMT
+PARSE #1800137975296:c=0,e=332,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=0,plh=0,tim=748827301819
+EXEC #1800137975296:c=0,e=91,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=0,plh=0,tim=748827306647
+
+*** 2026-12-16T14:39:03.040675+02:00 (CDB$ROOT(1))
+ksmddg: DGA destroyed

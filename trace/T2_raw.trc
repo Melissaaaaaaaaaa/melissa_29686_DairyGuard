@@ -1,0 +1,63 @@
+Trace file C:\ORACLEAPP\diag\rdbms\orcl\orcl\trace\orcl_ora_15196_T2_FULLSCAN.trc
+Oracle Database 21c Enterprise Edition Release 21.0.0.0.0 - Production
+Version 21.3.0.0.0
+Build label:    RDBMS_21.3.0.0.0_WINDOWS.X64_210927
+Windows NT Version V10.0  OS Build 19045
+ORACLE_HOME = C:\OracleApp\db_home
+Node name           : MYPC
+CPU                 : 4 - type 86642 physical cores
+Process Affinity    : 0x0000000000000000
+Memory (Avail/Total): Ph:1630M/8067M, Ph+PgF:7591M/22044M 
+Instance name: orcl
+Redo thread mounted by this instance: 1
+Oracle process number: 67
+Windows thread id: 15196, image: ORACLE.EXE (SHAD)
+
+
+*** 2026-12-16T14:39:23.776173+02:00 (I_29686_MELISSA_DAIRYGUARD_DB(5))
+*** SESSION ID:(394.45823) 2026-12-16T14:39:23.776173+02:00
+*** CLIENT ID:() 2026-12-16T14:39:23.776173+02:00
+*** SERVICE NAME:(i_29686_melissa_dairyguard_db) 2026-12-16T14:39:23.776173+02:00
+*** MODULE NAME:(SQL*Plus) 2026-12-16T14:39:23.776173+02:00
+*** ACTION NAME:() 2026-12-16T14:39:23.776173+02:00
+*** CLIENT DRIVER:(SQL*PLUS) 2026-12-16T14:39:23.776173+02:00
+*** CONTAINER ID:(5) 2026-12-16T14:39:23.776173+02:00
+*** CLIENT IP:(127.0.0.1) 2026-12-16T14:39:23.776173+02:00
+*** CONNECTION ID:(03axfNYyTPaQvTk3twdMUg==) 2026-12-16T14:39:23.776173+02:00
+ 
+
+*** TRACE CONTINUED FROM FILE C:\ORACLEAPP\diag\rdbms\orcl\orcl\trace\orcl_ora_15196.trc ***
+
+EXEC #1800137913120:c=0,e=11382,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=0,plh=0,tim=748878956495
+CLOSE #1800137913120:c=0,e=26,dep=0,type=1,tim=748879068276
+=====================
+PARSING IN CURSOR #1800137891192 len=42 dep=1 uid=0 oct=3 lid=0 tim=748879085598 hv=844002283 ad='7ffaca169470' sqlid='ftj9uawt4wwzb'
+select condition from cdef$ where rowid=:1
+END OF STMT
+PARSE #1800137891192:c=0,e=8446,p=0,cr=0,cu=0,mis=1,r=0,dep=1,og=4,plh=0,tim=748879085596
+EXEC #1800137891192:c=0,e=10192,p=0,cr=0,cu=0,mis=1,r=0,dep=1,og=4,plh=1884964958,tim=748879096389
+FETCH #1800137891192:c=0,e=77,p=0,cr=2,cu=0,mis=0,r=1,dep=1,og=4,plh=1884964958,tim=748879096748
+STAT #1800137891192 id=1 cnt=1 pid=0 pos=1 obj=31 op='TABLE ACCESS BY USER ROWID CDEF$ (cr=1 pr=0 pw=0 str=1 time=54 us cost=1 size=15 card=1)'
+CLOSE #1800137891192:c=0,e=386,dep=1,type=0,tim=748879097261
+=====================
+PARSING IN CURSOR #1800137911728 len=56 dep=0 uid=108 oct=3 lid=108 tim=748879101479 hv=1724019226 ad='7ffa8ef30ba0' sqlid='582gw1tmc4whu'
+SELECT COUNT(*) FROM deliveries WHERE volume_litres > 15
+END OF STMT
+PARSE #1800137911728:c=0,e=32943,p=0,cr=2,cu=0,mis=1,r=0,dep=0,og=1,plh=4224975994,tim=748879101477
+EXEC #1800137911728:c=0,e=280,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=1,plh=4224975994,tim=748879102240
+FETCH #1800137911728:c=0,e=374,p=0,cr=6,cu=0,mis=0,r=1,dep=0,og=1,plh=4224975994,tim=748879102818
+STAT #1800137911728 id=1 cnt=1 pid=0 pos=1 obj=0 op='SORT AGGREGATE (cr=6 pr=0 pw=0 str=1 time=407 us)'
+STAT #1800137911728 id=2 cnt=702 pid=1 pos=1 obj=75830 op='TABLE ACCESS FULL DELIVERIES (cr=6 pr=0 pw=0 str=1 time=367 us cost=3 size=2824 card=706)'
+FETCH #1800137911728:c=0,e=3,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=0,plh=4224975994,tim=748879104534
+
+*** 2026-12-16T14:39:24.575478+02:00 (I_29686_MELISSA_DAIRYGUARD_DB(5))
+CLOSE #1800137911728:c=0,e=11,dep=0,type=0,tim=748879766811
+=====================
+PARSING IN CURSOR #1800137911728 len=35 dep=0 uid=108 oct=42 lid=108 tim=748879766974 hv=4067503723 ad='0' sqlid='0pgs023t72bmb'
+ALTER SESSION SET SQL_TRACE = FALSE
+END OF STMT
+PARSE #1800137911728:c=0,e=18,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=0,plh=0,tim=748879766974
+EXEC #1800137911728:c=0,e=103,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=0,plh=0,tim=748879767176
+
+*** 2026-12-16T14:41:17.947926+02:00 (CDB$ROOT(1))
+ksmddg: DGA destroyed
