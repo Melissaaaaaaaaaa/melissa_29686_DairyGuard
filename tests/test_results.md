@@ -12,8 +12,8 @@ Each test below records: what was tested, expected result, actual result (see th
 | T02 | fn_calculate_quality_grade(6.6, 35, 0,0,0,0) | medium | medium |
 | T03 | fn_calculate_quality_grade(6.5, 35, 0,0,0,0) — pH lower boundary | medium | medium |
 | T04 | fn_calculate_quality_grade(6.8, 35, 0,0,0,0) — pH upper boundary | medium | medium |
-| T05 | fn_calculate_quality_grade(6.6, 7, 0,0,0,0) — temperature boundary | medium | medium |
-| T06 | fn_calculate_quality_grade(6.6, 7.1, 1,1,1,1) — temp above boundary | low | low |
+| T05 | fn_calculate_quality_grade(6.6, 45, 0,0,0,0) — temperature boundary | medium | medium |
+| T06 | fn_calculate_quality_grade(6.6, 45.1, 1,1,1,1) — temp above boundary | low | low |
 | T07 | fn_calculate_quality_grade(3.0, 35, 1,1,1,1) — invalid pH | low | low |
 | T08 | fn_calculate_quality_grade(6.6, 90, 1,1,1,1) — invalid temp | low | low |
 | T09 | fn_validate_farmer_active('F001') | OK | OK |
